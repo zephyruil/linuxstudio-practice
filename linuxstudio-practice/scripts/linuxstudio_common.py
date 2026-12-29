@@ -8,8 +8,10 @@ from urllib.parse import urljoin, urlsplit, parse_qs
 from bs4 import BeautifulSoup
 
 BASE = 'http://www.linuxstudio.cn'
-VERSION = '1.4.0'
+VERSION = '1.5.0'
+VI_TOPICS = {'redo': '2_110_redo'}
 PROGRESS_NAMES = {
+    'redo': '重复命令',
     'background_command': '前台后台相关命令：Ctrl+z、fg、bg、&、jobs',
     'zip': 'zip、unzip', 'gzip': 'gzip、gunzip', 'bzip2': 'bzip2、bunzip2',
     'pbzip2': 'pbzip2、pbunzip2', 'ftp': 'ftp、lftp', 'who_w': 'who、w',
@@ -56,7 +58,11 @@ def parse_catalog(page):
     return result
 
 
-def catalog(session):
+def catalog(session, commands=None):
+    if commands and 'redo' in commands:
+        if set(commands) == {'redo'}:
+            return VI_TOPICS.copy()
+        return catalog(session) | VI_TOPICS
     return parse_catalog(soup_for(session.get(BASE + '/practice.php',
         params={'chapter': 'Linux常用命令'}, timeout=(10, 20))))
 
@@ -75,7 +81,8 @@ def progress(session, topics):
         label = PROGRESS_NAMES.get(name, name)
         if label in by_name:
             color = by_name[label]
-            result[name] = {'color': color, 'completed': color.upper() == '#FE8463',
+            target = '#B5C334' if name in VI_TOPICS else '#FE8463'
+            result[name] = {'color': color, 'completed': color.upper() == target,
                             'site_progress_name': label}
     return result
 

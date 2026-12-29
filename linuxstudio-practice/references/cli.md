@@ -13,7 +13,7 @@ $practiceTaskStarted = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() / 1000.
 .\run.cmd catalog
 .\run.cmd lesson --commands head tail
 .\run.cmd progress --commands ls mkdir
-.\run.cmd job start --commands ls mkdir --task-started-at $practiceTaskStarted
+.\run.cmd job start --autofill --commands ls mkdir --task-started-at $practiceTaskStarted
 .\run.cmd job pending <job_id> --wait 3
 .\run.cmd job status <job_id> --compact
 .\run.cmd job submit <job_id> --answers-file C:\Temp\answers.json --wait 3
@@ -27,6 +27,8 @@ $practiceTaskStarted = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() / 1000.
 ```
 
 Only `login` initiates login; `session show` reveals an already-running owner. No command interacts with a browser. `login` reuses a valid session; to change account use the owner's **重新登录 / 切换账号** button, or `session logout` then `login`. The picker offers new account, saved account, optional save, and removal of saved accounts. `--account` on a job is a strict identity guard.
+
+`--autofill` enables automatic HTTP submissions for exact first-attempt bank matches. Omit it for manual submission. `catalog --vi` lists the supported VI topic `redo`. A job may finish before the first pending query. Submission `answer_source` is `bank:verified`, `bank:user` or `agent`. Only fresh website results count for progress.
 
 `job start` returns a UUID. Use `job pending <id> --wait 3` to wait locally for the first or next answer round. `--wait` defaults to zero and accepts 0–30 seconds; it makes no site requests. During startup, submission, or an unconsumed answer batch it returns `submission_in_progress=true` and no actionable pending items. If still busy after the bounded wait, back off briefly. Avoid fixed long sleeps after every round and do not repeatedly reread an unchanged snapshot. Pending example:
 

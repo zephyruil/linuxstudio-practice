@@ -1,0 +1,1480 @@
+{
+  "ls:1": {
+    "topic": "1_50_ls",
+    "total": 5,
+    "task": "ls 练习 （共 5 关） 第 1 关 任务： 显示当前目录的内容",
+    "answers": [
+      "ls"
+    ],
+    "source": "verified"
+  },
+  "ls:2": {
+    "topic": "1_50_ls",
+    "total": 5,
+    "task": "ls 练习 （共 5 关） 第 2 关 任务： 显示根目录的内容",
+    "answers": [
+      "ls /"
+    ],
+    "source": "verified"
+  },
+  "ls:3": {
+    "topic": "1_50_ls",
+    "total": 5,
+    "task": "ls 练习 （共 5 关） 第 3 关 任务： 显示目录/home/pub内容的详细信息",
+    "answers": [
+      "ls -l /home/pub"
+    ],
+    "source": "verified"
+  },
+  "ls:4": {
+    "topic": "1_50_ls",
+    "total": 5,
+    "task": "ls 练习 （共 5 关） 第 4 关 任务： 显示自己主目录所有文件的详细信息",
+    "answers": [
+      "ls -la ~"
+    ],
+    "source": "verified"
+  },
+  "ls:5": {
+    "topic": "1_50_ls",
+    "total": 5,
+    "task": "ls 练习 （共 5 关） 第 5 关 任务： 显示自己主目录的详细信息及inode号",
+    "answers": [
+      "ls -li ~"
+    ],
+    "source": "verified"
+  },
+  "mkdir:1": {
+    "topic": "1_60_mkdir",
+    "total": 3,
+    "task": "mkdir 练习 （共 3 关） 第 1 关 任务： 在当前目录下新建目录prac",
+    "answers": [
+      "mkdir prac"
+    ],
+    "source": "verified"
+  },
+  "mkdir:2": {
+    "topic": "1_60_mkdir",
+    "total": 3,
+    "task": "mkdir 练习 （共 3 关） 第 2 关 任务： 在当前目录下的prac目录中新建目录fruit",
+    "answers": [
+      "mkdir prac/fruit"
+    ],
+    "source": "verified"
+  },
+  "mkdir:3": {
+    "topic": "1_60_mkdir",
+    "total": 3,
+    "task": "mkdir 练习 （共 3 关） 第 3 关 任务： 当前目录下没有plant目录，要求在当前目录下新建plant/tree目录",
+    "answers": [
+      "mkdir -p plant/tree"
+    ],
+    "source": "verified"
+  },
+  "cd:1": {
+    "topic": "1_70_cd",
+    "total": 6,
+    "task": "cd 练习 （共 6 关） 第 1 关 任务： 当前目录下有plant目录，进入该目录",
+    "answers": [
+      "cd plant"
+    ],
+    "source": "verified"
+  },
+  "cd:2": {
+    "topic": "1_70_cd",
+    "total": 6,
+    "task": "cd 练习 （共 6 关） 第 2 关 任务： 进入上一层目录中的pub目录",
+    "answers": [
+      "cd ../pub"
+    ],
+    "source": "verified"
+  },
+  "cd:3": {
+    "topic": "1_70_cd",
+    "total": 6,
+    "task": "cd 练习 （共 6 关） 第 3 关 任务： 进入根目录下的home目录中的pub目录",
+    "answers": [
+      "cd /home/pub"
+    ],
+    "source": "verified"
+  },
+  "cd:4": {
+    "topic": "1_70_cd",
+    "total": 6,
+    "task": "cd 练习 （共 6 关） 第 4 关 任务： 回到自己的主目录",
+    "answers": [
+      "cd ~"
+    ],
+    "source": "verified"
+  },
+  "cd:5": {
+    "topic": "1_70_cd",
+    "total": 6,
+    "task": "cd 练习 （共 6 关） 第 5 关 任务： 回到刚在所在的目录",
+    "answers": [
+      "cd -"
+    ],
+    "source": "verified"
+  },
+  "cd:6": {
+    "topic": "1_70_cd",
+    "total": 6,
+    "task": "cd 练习 （共 6 关） 第 6 关 任务： 当前目录下有个名字为seq的软连接，指向/home/pub/genome，要求使用seq进入/home/pub/genome目录中",
+    "answers": [
+      "cd -P seq"
+    ],
+    "source": "verified"
+  },
+  "pwd:1": {
+    "topic": "1_80_pwd",
+    "total": 2,
+    "task": "pwd 练习 （共 2 关） 第 1 关 任务： 显示当前所在目录的路径",
+    "answers": [
+      "pwd"
+    ],
+    "source": "verified"
+  },
+  "pwd:2": {
+    "topic": "1_80_pwd",
+    "total": 2,
+    "task": "pwd 练习 （共 2 关） 第 2 关 任务： 当前目录下有软连接seq，指向/home/pub/genome，则命令cd seq;pwd -P的结果是：",
+    "answers": [
+      "/home/pub/genome"
+    ],
+    "source": "verified"
+  },
+  "rmdir:1": {
+    "topic": "1_90_rmdir",
+    "total": 2,
+    "task": "rmdir 练习 （共 2 关） 第 1 关 任务： 您在自己的主目录下，删除该目录下的空目录tmp的命令是：",
+    "answers": [
+      "rmdir tmp"
+    ],
+    "source": "verified"
+  },
+  "rmdir:2": {
+    "topic": "1_90_rmdir",
+    "total": 2,
+    "task": "rmdir 练习 （共 2 关） 第 2 关 任务： 您不在自己的主目录下，删除主目录下的目录tmp及其中的空目录raw",
+    "answers": [
+      "rmdir -p ~/tmp/raw"
+    ],
+    "source": "verified"
+  },
+  "cat:1": {
+    "topic": "1_110_cat",
+    "total": 4,
+    "task": "cat 练习 （共 4 关） 第 1 关 任务： 显示当前目录下文件at_cds.fa的内容",
+    "answers": [
+      "cat at_cds.fa"
+    ],
+    "source": "verified"
+  },
+  "cat:2": {
+    "topic": "1_110_cat",
+    "total": 4,
+    "task": "cat 练习 （共 4 关） 第 2 关 任务： 显示目录/home/pub/seq下的文件at_LEC1_CDS.fa的内容",
+    "answers": [
+      "cat /home/pub/seq/at_LEC1_CDS.fa"
+    ],
+    "source": "verified"
+  },
+  "cat:3": {
+    "topic": "1_110_cat",
+    "total": 4,
+    "task": "cat 练习 （共 4 关） 第 3 关 任务： 合并当前目录下的文件file3和file4的内容，并保存到文件file5",
+    "answers": [
+      "cat file3 file4 > file5"
+    ],
+    "source": "verified"
+  },
+  "cat:4": {
+    "topic": "1_110_cat",
+    "total": 4,
+    "task": "cat 练习 （共 4 关） 第 4 关 任务： 从键盘创建文件hello并写入内容，以eof终止输入的命令是：",
+    "answers": [
+      "cat <<eof >hello"
+    ],
+    "source": "verified"
+  },
+  "zcat:1": {
+    "topic": "1_120_zcat",
+    "total": 3,
+    "task": "zcat 练习 （共 3 关） 第 1 关 任务： 显示当前目录下压缩文件os_protein.fa.gz的内容",
+    "answers": [
+      "zcat os_protein.fa.gz"
+    ],
+    "source": "verified"
+  },
+  "zcat:2": {
+    "topic": "1_120_zcat",
+    "total": 3,
+    "task": "zcat 练习 （共 3 关） 第 2 关 任务： 解压缩/home/pub/seq/at_protein.fa.gz，保留源文件，并将解压后的内容保存到当前目录下的文件at_protein.fa",
+    "answers": [
+      "zcat /home/pub/seq/at_protein.fa.gz > at_protein.fa"
+    ],
+    "source": "verified"
+  },
+  "zcat:3": {
+    "topic": "1_120_zcat",
+    "total": 3,
+    "task": "zcat 练习 （共 3 关） 第 3 关 任务： 显示当前目录下压缩文件os_protein.fa.gz的前5行",
+    "answers": [
+      "zcat os_protein.fa.gz | head -n 5"
+    ],
+    "source": "verified"
+  },
+  "head:1": {
+    "topic": "1_130_head",
+    "total": 2,
+    "task": "head 练习 （共 2 关） 第 1 关 任务： 显示当前目录下的文件lily.txt的前3行",
+    "answers": [
+      "head -n 3 lily.txt"
+    ],
+    "source": "verified"
+  },
+  "head:2": {
+    "topic": "1_130_head",
+    "total": 2,
+    "task": "head 练习 （共 2 关） 第 2 关 任务： 显示文件/home/pub/genome/plant/Vitis_vinifera/Vitis_vinifera_145_cds.fa.gz的前10行",
+    "answers": [
+      "zcat /home/pub/genome/plant/Vitis_vinifera/Vitis_vinifera_145_cds.fa.gz | head"
+    ],
+    "source": "verified"
+  },
+  "tail:1": {
+    "topic": "1_140_tail",
+    "total": 2,
+    "task": "tail 练习 （共 2 关） 第 1 关 任务： 显示当前目录下的文件lily.txt的最后4行",
+    "answers": [
+      "tail -n 4 lily.txt"
+    ],
+    "source": "verified"
+  },
+  "tail:2": {
+    "topic": "1_140_tail",
+    "total": 2,
+    "task": "tail 练习 （共 2 关） 第 2 关 任务： 显示文件/home/pub/genome/plant/Vitis_vinifera/Vitis_vinifera_145_cds.fa.gz的最后10行",
+    "answers": [
+      "zcat /home/pub/genome/plant/Vitis_vinifera/Vitis_vinifera_145_cds.fa.gz | tail"
+    ],
+    "source": "verified"
+  },
+  "more:1": {
+    "topic": "1_150_more",
+    "total": 2,
+    "task": "more 练习 （共 2 关） 第 1 关 任务： 分屏查看文件/home/pub/genome/plant/Citrus_sinensis/Citrus_sinensis_154_readme.txt的内容",
+    "answers": [
+      "more /home/pub/genome/plant/Citrus_sinensis/Citrus_sinensis_154_readme.txt"
+    ],
+    "source": "verified"
+  },
+  "more:2": {
+    "topic": "1_150_more",
+    "total": 2,
+    "task": "more 练习 （共 2 关） 第 2 关 任务： 分屏查看文件/home/pub/genome/plant/Citrus_sinensis/Citrus_sinensis_154_gene.gff3.gz的内容",
+    "answers": [
+      "zcat /home/pub/genome/plant/Citrus_sinensis/Citrus_sinensis_154_gene.gff3.gz | more"
+    ],
+    "source": "verified"
+  },
+  "less:1": {
+    "topic": "1_160_less",
+    "total": 2,
+    "task": "less 练习 （共 2 关） 第 1 关 任务： 分屏查看文件/home/pub/genome/plant/Citrus_sinensis/Citrus_sinensis_154_readme.txt的内容",
+    "answers": [
+      "less /home/pub/genome/plant/Citrus_sinensis/Citrus_sinensis_154_readme.txt"
+    ],
+    "source": "verified"
+  },
+  "less:2": {
+    "topic": "1_160_less",
+    "total": 2,
+    "task": "less 练习 （共 2 关） 第 2 关 任务： 分屏查看文件/home/pub/genome/plant/Citrus_sinensis/Citrus_sinensis_154_gene.gff3.gz的内容",
+    "answers": [
+      "zcat /home/pub/genome/plant/Citrus_sinensis/Citrus_sinensis_154_gene.gff3.gz | less"
+    ],
+    "source": "verified"
+  },
+  "comm:1": {
+    "topic": "1_170_comm",
+    "total": 3,
+    "task": "comm 练习 （共 3 关） 第 1 关 任务： 比较当前目录下的文件file1和file2的内容",
+    "answers": [
+      "comm file1 file2"
+    ],
+    "source": "verified"
+  },
+  "comm:2": {
+    "topic": "1_170_comm",
+    "total": 3,
+    "task": "comm 练习 （共 3 关） 第 2 关 任务： 比较文件/home/pub/seq/at_protein.fa和当前目录下的文件at_protein.fa的内容，不显示两个文件共有的行",
+    "answers": [
+      "comm -3 /home/pub/seq/at_protein.fa at_protein.fa"
+    ],
+    "source": "verified"
+  },
+  "comm:3": {
+    "topic": "1_170_comm",
+    "total": 3,
+    "task": "comm 练习 （共 3 关） 第 3 关 任务： 比较文件/home/pub/seq/at_protein.fa和当前目录下的文件at_protein.fa的内容，只显示两个文件共有的行",
+    "answers": [
+      "comm -12 /home/pub/seq/at_protein.fa at_protein.fa"
+    ],
+    "source": "verified"
+  },
+  "diff:1": {
+    "topic": "1_180_diff",
+    "total": 2,
+    "task": "diff 练习 （共 2 关） 第 1 关 任务： 比较当前目录下的文件file1和file2的内容",
+    "answers": [
+      "diff file1 file2"
+    ],
+    "source": "verified"
+  },
+  "diff:2": {
+    "topic": "1_180_diff",
+    "total": 2,
+    "task": "diff 练习 （共 2 关） 第 2 关 任务： 比较文件/home/pub/seq/at_protein.fa和当前目录下的文件at_protein.fa的内容，忽略大小写",
+    "answers": [
+      "diff -i /home/pub/seq/at_protein.fa at_protein.fa"
+    ],
+    "source": "verified"
+  },
+  "cp:1": {
+    "topic": "1_190_cp",
+    "total": 6,
+    "task": "cp 练习 （共 6 关） 第 1 关 任务： 复制当前目录下的文件file1到当前目录下，命名为file2",
+    "answers": [
+      "cp file1 file2"
+    ],
+    "source": "verified"
+  },
+  "cp:2": {
+    "topic": "1_190_cp",
+    "total": 6,
+    "task": "cp 练习 （共 6 关） 第 2 关 任务： 复制当前目录下的文件file1到上一层目录下的plant目录中，文件名不变",
+    "answers": [
+      "cp file1 ../plant/"
+    ],
+    "source": "verified"
+  },
+  "cp:3": {
+    "topic": "1_190_cp",
+    "total": 6,
+    "task": "cp 练习 （共 6 关） 第 3 关 任务： 复制当前目录下的文件file1到上一层目录下的plant目录中，命名为file2",
+    "answers": [
+      "cp file1 ../plant/file2"
+    ],
+    "source": "verified"
+  },
+  "cp:4": {
+    "topic": "1_190_cp",
+    "total": 6,
+    "task": "cp 练习 （共 6 关） 第 4 关 任务： 复制当前目录下的目录rose到上一层目录下的plant目录中，目录名不变",
+    "answers": [
+      "cp -r rose ../plant/"
+    ],
+    "source": "verified"
+  },
+  "cp:5": {
+    "topic": "1_190_cp",
+    "total": 6,
+    "task": "cp 练习 （共 6 关） 第 5 关 任务： 复制/home/pub/seq目录到当前目录中，命名为my_seq",
+    "answers": [
+      "cp -r /home/pub/seq my_seq"
+    ],
+    "source": "verified"
+  },
+  "cp:6": {
+    "topic": "1_190_cp",
+    "total": 6,
+    "task": "cp 练习 （共 6 关） 第 6 关 任务： 将当前目录下的文件file1和file2一起复制到上一层目录下的plant目录中，文件名不变",
+    "answers": [
+      "cp file1 file2 ../plant/"
+    ],
+    "source": "verified"
+  },
+  "mv:1": {
+    "topic": "1_200_mv",
+    "total": 6,
+    "task": "mv 练习 （共 6 关） 第 1 关 任务： 将当前目录下的文件file1重命名为file2",
+    "answers": [
+      "mv file1 file2"
+    ],
+    "source": "verified"
+  },
+  "mv:2": {
+    "topic": "1_200_mv",
+    "total": 6,
+    "task": "mv 练习 （共 6 关） 第 2 关 任务： 将当前目录下的文件file1移动到上一层目录下的plant目录中，文件名不变",
+    "answers": [
+      "mv file1 ../plant/"
+    ],
+    "source": "verified"
+  },
+  "mv:3": {
+    "topic": "1_200_mv",
+    "total": 6,
+    "task": "mv 练习 （共 6 关） 第 3 关 任务： 将当前目录下的文件file1移动到上一层目录下的plant目录中，并重命名为file2",
+    "answers": [
+      "mv file1 ../plant/file2"
+    ],
+    "source": "verified"
+  },
+  "mv:4": {
+    "topic": "1_200_mv",
+    "total": 6,
+    "task": "mv 练习 （共 6 关） 第 4 关 任务： 将当前目录中的目录rose改名为my_rose",
+    "answers": [
+      "mv rose my_rose"
+    ],
+    "source": "verified"
+  },
+  "mv:5": {
+    "topic": "1_200_mv",
+    "total": 6,
+    "task": "mv 练习 （共 6 关） 第 5 关 任务： 将当前目录中的目录rose移动到当前目录下的flower目录中",
+    "answers": [
+      "mv rose flower/"
+    ],
+    "source": "verified"
+  },
+  "mv:6": {
+    "topic": "1_200_mv",
+    "total": 6,
+    "task": "mv 练习 （共 6 关） 第 6 关 任务： 将当前目录下的文件file1和目录rose一起移动到上一层目录下的plant目录中，名字不变",
+    "answers": [
+      "mv file1 rose ../plant/"
+    ],
+    "source": "verified"
+  },
+  "rm:1": {
+    "topic": "1_210_rm",
+    "total": 5,
+    "task": "rm 练习 （共 5 关） 第 1 关 任务： 删除当前目录下的文件at_cds.fa",
+    "answers": [
+      "rm at_cds.fa"
+    ],
+    "source": "verified"
+  },
+  "rm:2": {
+    "topic": "1_210_rm",
+    "total": 5,
+    "task": "rm 练习 （共 5 关） 第 2 关 任务： 删除上一级目录中的文件cds_readme",
+    "answers": [
+      "rm ../cds_readme"
+    ],
+    "source": "verified"
+  },
+  "rm:3": {
+    "topic": "1_210_rm",
+    "total": 5,
+    "task": "rm 练习 （共 5 关） 第 3 关 任务： 删除自己主目录下的tmp目录（非空）",
+    "answers": [
+      "rm -r ~/tmp"
+    ],
+    "source": "verified"
+  },
+  "rm:4": {
+    "topic": "1_210_rm",
+    "total": 5,
+    "task": "rm 练习 （共 5 关） 第 4 关 任务： 删除当前目录下的文件at_cds.fa和当前目录下os目录中的os_cds.fa",
+    "answers": [
+      "rm at_cds.fa os/os_cds.fa"
+    ],
+    "source": "verified"
+  },
+  "rm:5": {
+    "topic": "1_210_rm",
+    "total": 5,
+    "task": "rm 练习 （共 5 关） 第 5 关 任务： 删除当前目录下的文件at_cds.fa和目录os（非空）",
+    "answers": [
+      "rm -r at_cds.fa os"
+    ],
+    "source": "verified"
+  },
+  "ln:1": {
+    "topic": "1_220_ln",
+    "total": 4,
+    "task": "ln 练习 （共 4 关） 第 1 关 任务： 给当前目录下的文件hs_globin建立硬链接hs_globin_hl",
+    "answers": [
+      "ln hs_globin hs_globin_hl"
+    ],
+    "source": "verified"
+  },
+  "ln:2": {
+    "topic": "1_220_ln",
+    "total": 4,
+    "task": "ln 练习 （共 4 关） 第 2 关 任务： 给当前目录下的文件hs_globin建立软链接hs_globin_sl",
+    "answers": [
+      "ln -s hs_globin hs_globin_sl"
+    ],
+    "source": "verified"
+  },
+  "ln:3": {
+    "topic": "1_220_ln",
+    "total": 4,
+    "task": "ln 练习 （共 4 关） 第 3 关 任务： 给目录/home/pub/genome在自己的主目录中建立软连接genome",
+    "answers": [
+      "ln -s /home/pub/genome ~/genome"
+    ],
+    "source": "verified"
+  },
+  "ln:4": {
+    "topic": "1_220_ln",
+    "total": 4,
+    "task": "ln 练习 （共 4 关） 第 4 关 任务： 删除当前目录下的符号链接genome（指向/home/pub/genome目录）",
+    "answers": [
+      "rm genome"
+    ],
+    "source": "verified"
+  },
+  "touch:1": {
+    "topic": "1_230_touch",
+    "total": 3,
+    "task": "touch 练习 （共 3 关） 第 1 关 任务： 在当前目录下创建空文件plant",
+    "answers": [
+      "touch plant"
+    ],
+    "source": "verified"
+  },
+  "touch:2": {
+    "topic": "1_230_touch",
+    "total": 3,
+    "task": "touch 练习 （共 3 关） 第 2 关 任务： 将当前目录下的文件old_plant的时间戳更新到当前系统时间",
+    "answers": [
+      "touch old_plant"
+    ],
+    "source": "verified"
+  },
+  "touch:3": {
+    "topic": "1_230_touch",
+    "total": 3,
+    "task": "touch 练习 （共 3 关） 第 3 关 任务： 将当前目录下的文件old_plant的时间戳更新成5月1日上午8点整",
+    "answers": [
+      "touch -t 05010800 old_plant"
+    ],
+    "source": "verified"
+  },
+  "chown:1": {
+    "topic": "1_240_chown",
+    "total": 3,
+    "task": "chown 练习 （共 3 关） 第 1 关 任务： 将当前目录下的文件plant的属主改为john",
+    "answers": [
+      "chown john plant"
+    ],
+    "source": "verified"
+  },
+  "chown:2": {
+    "topic": "1_240_chown",
+    "total": 3,
+    "task": "chown 练习 （共 3 关） 第 2 关 任务： 将上一级目录中的文件readme的属主及所属组都改为john",
+    "answers": [
+      "chown john:john ../readme"
+    ],
+    "source": "verified"
+  },
+  "chown:3": {
+    "topic": "1_240_chown",
+    "total": 3,
+    "task": "chown 练习 （共 3 关） 第 3 关 任务： 将当前目录中的fruit目录及其中所有的文件和目录的属主和所属组都改为john",
+    "answers": [
+      "chown -R john:john fruit"
+    ],
+    "source": "verified"
+  },
+  "chmod:1": {
+    "topic": "1_250_chmod",
+    "total": 3,
+    "task": "chmod 练习 （共 3 关） 第 1 关 任务： 给当前目录下的hello.sh的属主添加可执行权限",
+    "answers": [
+      "chmod u+x hello.sh"
+    ],
+    "source": "verified"
+  },
+  "chmod:2": {
+    "topic": "1_250_chmod",
+    "total": 3,
+    "task": "chmod 练习 （共 3 关） 第 2 关 任务： 给当前目录下bin目录中的split.pl的所有用户添加读权限",
+    "answers": [
+      "chmod a+r bin/split.pl"
+    ],
+    "source": "verified"
+  },
+  "chmod:3": {
+    "topic": "1_250_chmod",
+    "total": 3,
+    "task": "chmod 练习 （共 3 关） 第 3 关 任务： 使用数字方式将当前目录下的hello.sh的权限属性改为rwxr-xr--",
+    "answers": [
+      "chmod 754 hello.sh"
+    ],
+    "source": "verified"
+  },
+  "locate:1": {
+    "topic": "1_260_locate",
+    "total": 1,
+    "task": "locate 练习 （共 1 关） 第 1 关 任务： 查找名字中包含plant的所有文件和目录",
+    "answers": [
+      "locate plant"
+    ],
+    "source": "verified"
+  },
+  "find:1": {
+    "topic": "1_270_find",
+    "total": 4,
+    "task": "find 练习 （共 4 关） 第 1 关 任务： 在当前目录中查找名字是test的文件（不包括目录）",
+    "answers": [
+      "find . -name test -type f"
+    ],
+    "source": "verified"
+  },
+  "find:2": {
+    "topic": "1_270_find",
+    "total": 4,
+    "task": "find 练习 （共 4 关） 第 2 关 任务： 查找系统中所有名字为genome的目录",
+    "answers": [
+      "find / -name genome -type d"
+    ],
+    "source": "verified"
+  },
+  "find:3": {
+    "topic": "1_270_find",
+    "total": 4,
+    "task": "find 练习 （共 4 关） 第 3 关 任务： 查找/home/pub目录下所有大于10M的文件",
+    "answers": [
+      "find /home/pub -size +10M -type f"
+    ],
+    "source": "verified"
+  },
+  "find:4": {
+    "topic": "1_270_find",
+    "total": 4,
+    "task": "find 练习 （共 4 关） 第 4 关 任务： 查找当前目录下的空文件并删除",
+    "answers": [
+      "find . -empty -type f -delete"
+    ],
+    "source": "verified"
+  },
+  "file:1": {
+    "topic": "1_280_file",
+    "total": 2,
+    "task": "file 练习 （共 2 关） 第 1 关 任务： 查看当前目录下文件test的类型",
+    "answers": [
+      "file test"
+    ],
+    "source": "verified"
+  },
+  "file:2": {
+    "topic": "1_280_file",
+    "total": 2,
+    "task": "file 练习 （共 2 关） 第 2 关 任务： 查看上一层目录中的文件readme的属性，结果不显示文件名",
+    "answers": [
+      "file -b ../readme"
+    ],
+    "source": "verified"
+  },
+  "stat:1": {
+    "topic": "1_290_stat",
+    "total": 2,
+    "task": "stat 练习 （共 2 关） 第 1 关 任务： 查看自己主目录下文件.bash_profile的信息，包括最后修改时间等",
+    "answers": [
+      "stat ~/.bash_profile"
+    ],
+    "source": "verified"
+  },
+  "stat:2": {
+    "topic": "1_290_stat",
+    "total": 2,
+    "task": "stat 练习 （共 2 关） 第 2 关 任务： 查看当前目录下的文件test所在文件系统的信息",
+    "answers": [
+      "stat -f test"
+    ],
+    "source": "verified"
+  },
+  "grep:1": {
+    "topic": "1_310_grep",
+    "total": 4,
+    "task": "grep 练习 （共 4 关） 第 1 关 任务： 查找并打印当前目录下的文件at_protein.fa中包含>的行",
+    "answers": [
+      "grep '>' at_protein.fa"
+    ],
+    "source": "verified"
+  },
+  "grep:2": {
+    "topic": "1_310_grep",
+    "total": 4,
+    "task": "grep 练习 （共 4 关） 第 2 关 任务： 查找目录/home/pub下名字包含seq的文件或目录",
+    "answers": [
+      "ls /home/pub | grep seq"
+    ],
+    "source": "verified"
+  },
+  "grep:3": {
+    "topic": "1_310_grep",
+    "total": 4,
+    "task": "grep 练习 （共 4 关） 第 3 关 任务： 去掉当前目录下的文件test中包含#的行",
+    "answers": [
+      "grep -v '#' test"
+    ],
+    "source": "verified"
+  },
+  "grep:4": {
+    "topic": "1_310_grep",
+    "total": 4,
+    "task": "grep 练习 （共 4 关） 第 4 关 任务： 统计当前目录下文件test中包含cds的行数",
+    "answers": [
+      "grep -c cds test"
+    ],
+    "source": "verified"
+  },
+  "cut:1": {
+    "topic": "1_320_cut",
+    "total": 3,
+    "task": "cut 练习 （共 3 关） 第 1 关 任务： 文件species的内容是制表符分割的5列，取出其中的第3列",
+    "answers": [
+      "cut -f3 species"
+    ],
+    "source": "verified"
+  },
+  "cut:2": {
+    "topic": "1_320_cut",
+    "total": 3,
+    "task": "cut 练习 （共 3 关） 第 2 关 任务： 文件species的内容是制表符分割的5列，取出其中的第1列和第3-5列",
+    "answers": [
+      "cut -f1,3-5 species"
+    ],
+    "source": "verified"
+  },
+  "cut:3": {
+    "topic": "1_320_cut",
+    "total": 3,
+    "task": "cut 练习 （共 3 关） 第 3 关 任务： 文件species的内容是冒号:分割的5列，取出其中的第3列",
+    "answers": [
+      "cut -d':' -f3 species"
+    ],
+    "source": "verified"
+  },
+  "paste:1": {
+    "topic": "1_330_paste",
+    "total": 2,
+    "task": "paste 练习 （共 2 关） 第 1 关 任务： 将文件sp和文件chr_num按列合并，以制表符为分隔符",
+    "answers": [
+      "paste sp chr_num"
+    ],
+    "source": "verified"
+  },
+  "paste:2": {
+    "topic": "1_330_paste",
+    "total": 2,
+    "task": "paste 练习 （共 2 关） 第 2 关 任务： 将文件sp和文件chr_num按列合并，以空格为分隔符",
+    "answers": [
+      "paste -d ' ' sp chr_num"
+    ],
+    "source": "verified"
+  },
+  "sort:1": {
+    "topic": "1_340_sort",
+    "total": 3,
+    "task": "sort 练习 （共 3 关） 第 1 关 任务： 文件sp包含制表符分割的5列，按照第3列文本的升序排序",
+    "answers": [
+      "sort -k3,3 sp"
+    ],
+    "source": "verified"
+  },
+  "sort:2": {
+    "topic": "1_340_sort",
+    "total": 3,
+    "task": "sort 练习 （共 3 关） 第 2 关 任务： 文件sp包含制表符分割的5列，按照第3列数字大小的降序排序",
+    "answers": [
+      "sort -k3,3nr sp"
+    ],
+    "source": "verified"
+  },
+  "sort:3": {
+    "topic": "1_340_sort",
+    "total": 3,
+    "task": "sort 练习 （共 3 关） 第 3 关 任务： 文件sp包含冒号:分割的5列，按照第3列数字（科学计数法）大小的升序排序",
+    "answers": [
+      "sort -t ':' -k3,3g sp"
+    ],
+    "source": "verified"
+  },
+  "uniq:1": {
+    "topic": "1_350_uniq",
+    "total": 2,
+    "task": "uniq 练习 （共 2 关） 第 1 关 任务： 去掉文件sp中相邻的重复的行",
+    "answers": [
+      "uniq sp"
+    ],
+    "source": "verified"
+  },
+  "uniq:2": {
+    "topic": "1_350_uniq",
+    "total": 2,
+    "task": "uniq 练习 （共 2 关） 第 2 关 任务： 统计文件sp中相邻的行的重复次数",
+    "answers": [
+      "uniq -c sp"
+    ],
+    "source": "verified"
+  },
+  "wc:1": {
+    "topic": "1_360_wc",
+    "total": 3,
+    "task": "wc 练习 （共 3 关） 第 1 关 任务： 统计文件sp的行、字符和字节数",
+    "answers": [
+      "wc sp"
+    ],
+    "source": "verified"
+  },
+  "wc:2": {
+    "topic": "1_360_wc",
+    "total": 3,
+    "task": "wc 练习 （共 3 关） 第 2 关 任务： 统计文件sp的行数",
+    "answers": [
+      "wc -l sp"
+    ],
+    "source": "verified"
+  },
+  "wc:3": {
+    "topic": "1_360_wc",
+    "total": 3,
+    "task": "wc 练习 （共 3 关） 第 3 关 任务： 统计文件sp的字符数",
+    "answers": [
+      "wc -m sp"
+    ],
+    "source": "verified"
+  },
+  "sed:1": {
+    "topic": "1_370_sed",
+    "total": 4,
+    "task": "sed 练习 （共 4 关） 第 1 关 任务： 取出文件sp的第3行",
+    "answers": [
+      "sed -n '3p' sp"
+    ],
+    "source": "verified"
+  },
+  "sed:2": {
+    "topic": "1_370_sed",
+    "total": 4,
+    "task": "sed 练习 （共 4 关） 第 2 关 任务： 取出文件sp第一个包含bacteria的行及其后面一行",
+    "answers": [
+      "sed -n '/bacteria/,+1p' sp"
+    ],
+    "source": "verified"
+  },
+  "sed:3": {
+    "topic": "1_370_sed",
+    "total": 4,
+    "task": "sed 练习 （共 4 关） 第 3 关 任务： 删除文件sp的第一行，结果输出到标准输出",
+    "answers": [
+      "sed '1d' sp"
+    ],
+    "source": "verified"
+  },
+  "sed:4": {
+    "topic": "1_370_sed",
+    "total": 4,
+    "task": "sed 练习 （共 4 关） 第 4 关 任务： 在文件sp的第10行前添加一行，内容是genome，结果输出到标准输出",
+    "answers": [
+      "sed '10i\\genome' sp"
+    ],
+    "source": "verified"
+  },
+  "tr:1": {
+    "topic": "1_380_tr",
+    "total": 4,
+    "task": "tr 练习 （共 4 关） 第 1 关 任务： 将文件sp中的a替换成A",
+    "answers": [
+      "cat sp |tr 'a' 'A'"
+    ],
+    "source": "verified"
+  },
+  "tr:2": {
+    "topic": "1_380_tr",
+    "total": 4,
+    "task": "tr 练习 （共 4 关） 第 2 关 任务： 将文件sp中的a替换成A,e替换成E",
+    "answers": [
+      "cat sp |tr 'ae' 'AE'"
+    ],
+    "source": "verified"
+  },
+  "tr:3": {
+    "topic": "1_380_tr",
+    "total": 4,
+    "task": "tr 练习 （共 4 关） 第 3 关 任务： 将文件sp中的小写字母替换成大写字母",
+    "answers": [
+      "cat sp |tr '[:lower:]' '[:upper:]'"
+    ],
+    "source": "verified"
+  },
+  "tr:4": {
+    "topic": "1_380_tr",
+    "total": 4,
+    "task": "tr 练习 （共 4 关） 第 4 关 任务： 删除文件sp中的空格与制表符",
+    "answers": [
+      "cat sp |tr -d '[:blank:]'"
+    ],
+    "source": "verified"
+  },
+  "awk:1": {
+    "topic": "1_390_awk",
+    "total": 2,
+    "task": "awk 练习 （共 2 关） 第 1 关 任务： 从文件sp（空格分隔）中取出第2列",
+    "answers": [
+      "awk '{print $2}' sp"
+    ],
+    "source": "verified"
+  },
+  "awk:2": {
+    "topic": "1_390_awk",
+    "total": 2,
+    "task": "awk 练习 （共 2 关） 第 2 关 任务： 文件sp中包含5列（空格分隔），将原内容的第2列和第4列位置对换，并以制表符分隔",
+    "answers": [
+      "awk '{OFS=\"\\t\";print $1,$4,$3,$2,$5}' sp"
+    ],
+    "source": "verified"
+  },
+  "perl:1": {
+    "topic": "1_400_perl",
+    "total": 1,
+    "task": "perl 练习 （共 1 关） 第 1 关 任务： 将文件sp中的所有plant替换成animal",
+    "answers": [
+      "perl -pe 's/plant/animal/g' sp"
+    ],
+    "source": "verified"
+  },
+  "top:1": {
+    "topic": "1_440_top",
+    "total": 2,
+    "task": "top 练习 （共 2 关） 第 1 关 任务： 动态显示系统进程信息",
+    "answers": [
+      "top"
+    ],
+    "source": "verified"
+  },
+  "top:2": {
+    "topic": "1_440_top",
+    "total": 2,
+    "task": "top 练习 （共 2 关） 第 2 关 任务： top显示进程信息添加或删除显示项目的交互命令是：",
+    "answers": [
+      "f"
+    ],
+    "source": "verified"
+  },
+  "ps:1": {
+    "topic": "1_450_ps",
+    "total": 2,
+    "task": "ps 练习 （共 2 关） 第 1 关 任务： 显示所有进程的详细信息",
+    "answers": [
+      "ps -ef"
+    ],
+    "source": "verified"
+  },
+  "ps:2": {
+    "topic": "1_450_ps",
+    "total": 2,
+    "task": "ps 练习 （共 2 关） 第 2 关 任务： 显示httpd进程的详细信息",
+    "answers": [
+      "ps -ef | grep httpd"
+    ],
+    "source": "verified"
+  },
+  "kill:1": {
+    "topic": "1_460_kill",
+    "total": 3,
+    "task": "kill 练习 （共 3 关） 第 1 关 任务： 杀死进程号8769的进程",
+    "answers": [
+      "kill 8769"
+    ],
+    "source": "verified"
+  },
+  "kill:2": {
+    "topic": "1_460_kill",
+    "total": 3,
+    "task": "kill 练习 （共 3 关） 第 2 关 任务： 强制终止进程号8769的进程",
+    "answers": [
+      "kill -9 8769"
+    ],
+    "source": "verified"
+  },
+  "kill:3": {
+    "topic": "1_460_kill",
+    "total": 3,
+    "task": "kill 练习 （共 3 关） 第 3 关 任务： 显示所有kill信号",
+    "answers": [
+      "kill -l"
+    ],
+    "source": "verified"
+  },
+  "sleep:1": {
+    "topic": "1_470_sleep",
+    "total": 2,
+    "task": "sleep 练习 （共 2 关） 第 1 关 任务： 系统暂停10秒钟",
+    "answers": [
+      "sleep 10"
+    ],
+    "source": "verified"
+  },
+  "sleep:2": {
+    "topic": "1_470_sleep",
+    "total": 2,
+    "task": "sleep 练习 （共 2 关） 第 2 关 任务： 系统暂停5分钟",
+    "answers": [
+      "sleep 5m"
+    ],
+    "source": "verified"
+  },
+  "background_command:1": {
+    "topic": "1_480_background_command",
+    "total": 6,
+    "task": "前台后台相关命令：Ctrl+z、fg、bg、&、jobs 练习 （共 6 关） 第 1 关 任务： 暂停正在执行的命令并放到后台",
+    "answers": [
+      "Ctrl+z"
+    ],
+    "source": "verified"
+  },
+  "background_command:2": {
+    "topic": "1_480_background_command",
+    "total": 6,
+    "task": "前台后台相关命令：Ctrl+z、fg、bg、&、jobs 练习 （共 6 关） 第 2 关 任务： 将后台命令调到前台",
+    "answers": [
+      "fg"
+    ],
+    "source": "verified"
+  },
+  "background_command:3": {
+    "topic": "1_480_background_command",
+    "total": 6,
+    "task": "前台后台相关命令：Ctrl+z、fg、bg、&、jobs 练习 （共 6 关） 第 3 关 任务： 将后台序号为2的命令调到前台",
+    "answers": [
+      "fg 2"
+    ],
+    "source": "verified"
+  },
+  "background_command:4": {
+    "topic": "1_480_background_command",
+    "total": 6,
+    "task": "前台后台相关命令：Ctrl+z、fg、bg、&、jobs 练习 （共 6 关） 第 4 关 任务： 让在后台暂停的命令继续执行",
+    "answers": [
+      "bg"
+    ],
+    "source": "verified"
+  },
+  "background_command:5": {
+    "topic": "1_480_background_command",
+    "total": 6,
+    "task": "前台后台相关命令：Ctrl+z、fg、bg、&、jobs 练习 （共 6 关） 第 5 关 任务： 让命令sort species直接到后台执行",
+    "answers": [
+      "sort species &"
+    ],
+    "source": "verified"
+  },
+  "background_command:6": {
+    "topic": "1_480_background_command",
+    "total": 6,
+    "task": "前台后台相关命令：Ctrl+z、fg、bg、&、jobs 练习 （共 6 关） 第 6 关 任务： 查看后台所有进程的状态",
+    "answers": [
+      "jobs"
+    ],
+    "source": "verified"
+  },
+  "zip:1": {
+    "topic": "1_500_zip",
+    "total": 3,
+    "task": "zip、unzip 练习 （共 3 关） 第 1 关 任务： 将当前目录下的文件os_protein.fa压缩成os_protein.fa.zip",
+    "answers": [
+      "zip os_protein.fa.zip os_protein.fa"
+    ],
+    "source": "verified"
+  },
+  "zip:2": {
+    "topic": "1_500_zip",
+    "total": 3,
+    "task": "zip、unzip 练习 （共 3 关） 第 2 关 任务： 解压当前目录下的hmmer.zip",
+    "answers": [
+      "unzip hmmer.zip"
+    ],
+    "source": "verified"
+  },
+  "zip:3": {
+    "topic": "1_500_zip",
+    "total": 3,
+    "task": "zip、unzip 练习 （共 3 关） 第 3 关 任务： 压缩目录genome，压缩后的文件名为genome.zip",
+    "answers": [
+      "zip -r genome.zip genome"
+    ],
+    "source": "verified"
+  },
+  "gzip:1": {
+    "topic": "1_510_gzip",
+    "total": 2,
+    "task": "gzip、gunzip 练习 （共 2 关） 第 1 关 任务： 压缩当前目录下的文件os_protein.fa",
+    "answers": [
+      "gzip os_protein.fa"
+    ],
+    "source": "verified"
+  },
+  "gzip:2": {
+    "topic": "1_510_gzip",
+    "total": 2,
+    "task": "gzip、gunzip 练习 （共 2 关） 第 2 关 任务： 解压缩当前目录下的压缩文件os_protein.fa.gz",
+    "answers": [
+      "gunzip os_protein.fa.gz"
+    ],
+    "source": "verified"
+  },
+  "bzip2:1": {
+    "topic": "1_520_bzip2",
+    "total": 2,
+    "task": "bzip2、bunzip2 练习 （共 2 关） 第 1 关 任务： 压缩当前目录下的文件os_protein.fa",
+    "answers": [
+      "bzip2 os_protein.fa"
+    ],
+    "source": "verified"
+  },
+  "bzip2:2": {
+    "topic": "1_520_bzip2",
+    "total": 2,
+    "task": "bzip2、bunzip2 练习 （共 2 关） 第 2 关 任务： 解压缩当前目录下的压缩文件os_protein.fa.bz2",
+    "answers": [
+      "bunzip2 os_protein.fa.bz2"
+    ],
+    "source": "verified"
+  },
+  "pbzip2:1": {
+    "topic": "1_530_pbzip2",
+    "total": 2,
+    "task": "pbzip2、pbunzip2 练习 （共 2 关） 第 1 关 任务： 压缩当前目录下的文件os_protein.fa",
+    "answers": [
+      "pbzip2 os_protein.fa"
+    ],
+    "source": "verified"
+  },
+  "pbzip2:2": {
+    "topic": "1_530_pbzip2",
+    "total": 2,
+    "task": "pbzip2、pbunzip2 练习 （共 2 关） 第 2 关 任务： 解压缩当前目录下的压缩文件os_protein.fa.bz2，使用10个处理器核心",
+    "answers": [
+      "pbunzip2 -p10 os_protein.fa.bz2"
+    ],
+    "source": "verified"
+  },
+  "tar:1": {
+    "topic": "1_540_tar",
+    "total": 3,
+    "task": "tar 练习 （共 3 关） 第 1 关 任务： 将当前目录下的genome目录打包并压缩成gz格式",
+    "answers": [
+      "tar czf genome.tar.gz genome"
+    ],
+    "source": "verified"
+  },
+  "tar:2": {
+    "topic": "1_540_tar",
+    "total": 3,
+    "task": "tar 练习 （共 3 关） 第 2 关 任务： 将当前目录下的genome目录打包并压缩成bz2格式",
+    "answers": [
+      "tar cjf genome.tar.bz2 genome"
+    ],
+    "source": "verified"
+  },
+  "tar:3": {
+    "topic": "1_540_tar",
+    "total": 3,
+    "task": "tar 练习 （共 3 关） 第 3 关 任务： 将当前目录下的genome.tar.gz压缩包解包",
+    "answers": [
+      "tar xzf genome.tar.gz"
+    ],
+    "source": "verified"
+  },
+  "ssh:1": {
+    "topic": "1_560_ssh",
+    "total": 2,
+    "task": "ssh 练习 （共 2 关） 第 1 关 任务： 登录主机192.168.1.10，远程主机上的账号为john",
+    "answers": [
+      "ssh john@192.168.1.10"
+    ],
+    "source": "verified"
+  },
+  "ssh:2": {
+    "topic": "1_560_ssh",
+    "total": 2,
+    "task": "ssh 练习 （共 2 关） 第 2 关 任务： 登录主机192.168.1.10，远程主机上的账号为john，远程主机端口为443",
+    "answers": [
+      "ssh -p 443 john@192.168.1.10"
+    ],
+    "source": "verified"
+  },
+  "scp:1": {
+    "topic": "1_570_scp",
+    "total": 2,
+    "task": "scp 练习 （共 2 关） 第 1 关 任务： 将当前目录下的文件sp发送到服务器192.168.1.10上的用户john的主目录下",
+    "answers": [
+      "scp sp john@192.168.1.10:~/"
+    ],
+    "source": "verified"
+  },
+  "scp:2": {
+    "topic": "1_570_scp",
+    "total": 2,
+    "task": "scp 练习 （共 2 关） 第 2 关 任务： 将当前目录下的目录protein发送到服务器192.168.1.10上的用户john的主目录下的seq目录中",
+    "answers": [
+      "scp -r protein john@192.168.1.10:~/seq/"
+    ],
+    "source": "verified"
+  },
+  "wget:1": {
+    "topic": "1_580_wget",
+    "total": 2,
+    "task": "wget 练习 （共 2 关） 第 1 关 任务： 下载http://pics.sc.chinaz.com/Files/pic/faces/2026/4.gif，保存为当前目录下的win.gif",
+    "answers": [
+      "wget -O win.gif \"http://pics.sc.chinaz.com/Files/pic/faces/2026/4.gif\""
+    ],
+    "source": "verified"
+  },
+  "wget:2": {
+    "topic": "1_580_wget",
+    "total": 2,
+    "task": "wget 练习 （共 2 关） 第 2 关 任务： 从NCBI的GenBank下载蛋白质JAO57929.1的fasta序列，保存到当前目录下的文件pp_lec1_protein.fa中",
+    "answers": [
+      "wget -O pp_lec1_protein.fa \"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=JAO57929.1&rettype=fasta\""
+    ],
+    "source": "verified"
+  },
+  "curl:1": {
+    "topic": "1_590_curl",
+    "total": 2,
+    "task": "curl 练习 （共 2 关） 第 1 关 任务： 下载http://pics.sc.chinaz.com/Files/pic/faces/2026/4.gif，保存为当前目录下的win.gif",
+    "answers": [
+      "curl -o win.gif \"http://pics.sc.chinaz.com/Files/pic/faces/2026/4.gif\""
+    ],
+    "source": "verified"
+  },
+  "curl:2": {
+    "topic": "1_590_curl",
+    "total": 2,
+    "task": "curl 练习 （共 2 关） 第 2 关 任务： 从NCBI的GenBank下载蛋白质JAO57929.1的fasta序列，保存到当前目录下的文件pp_lec1_protein.fa中，下载过程不显示下载信息",
+    "answers": [
+      "curl -s -o pp_lec1_protein.fa \"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=protein&id=JAO57929.1&rettype=fasta\""
+    ],
+    "source": "verified"
+  },
+  "ftp:1": {
+    "topic": "1_600_ftp",
+    "total": 5,
+    "task": "ftp、lftp 练习 （共 5 关） 第 1 关 任务： ftp匿名登录服务器192.168.1.10",
+    "answers": [
+      "ftp 192.168.1.10"
+    ],
+    "source": "verified"
+  },
+  "ftp:2": {
+    "topic": "1_600_ftp",
+    "total": 5,
+    "task": "ftp、lftp 练习 （共 5 关） 第 2 关 任务： lftp用账号john登录服务器192.168.1.10",
+    "answers": [
+      "lftp john@192.168.1.10"
+    ],
+    "source": "verified"
+  },
+  "ftp:3": {
+    "topic": "1_600_ftp",
+    "total": 5,
+    "task": "ftp、lftp 练习 （共 5 关） 第 3 关 任务： lftp登录后从ftp服务器下载文件sp（交互命令）",
+    "answers": [
+      "get sp"
+    ],
+    "source": "verified"
+  },
+  "ftp:4": {
+    "topic": "1_600_ftp",
+    "total": 5,
+    "task": "ftp、lftp 练习 （共 5 关） 第 4 关 任务： lftp登录后从向ftp服务器上传文件at_protein.fa（交互命令）",
+    "answers": [
+      "put at_protein.fa"
+    ],
+    "source": "verified"
+  },
+  "ftp:5": {
+    "topic": "1_600_ftp",
+    "total": 5,
+    "task": "ftp、lftp 练习 （共 5 关） 第 5 关 任务： lftp登录后从ftp服务器一次下载文件sp和seq（交互命令）",
+    "answers": [
+      "mget sp seq"
+    ],
+    "source": "verified"
+  },
+  "who_w:1": {
+    "topic": "1_620_who_w",
+    "total": 2,
+    "task": "who、w 练习 （共 2 关） 第 1 关 任务： 显示当前登录用户信息（显示完整用户名）",
+    "answers": [
+      "who"
+    ],
+    "source": "verified"
+  },
+  "who_w:2": {
+    "topic": "1_620_who_w",
+    "total": 2,
+    "task": "who、w 练习 （共 2 关） 第 2 关 任务： 显示当前登录用户信息（显示用户正在执行的命令）",
+    "answers": [
+      "w"
+    ],
+    "source": "verified"
+  },
+  "date:1": {
+    "topic": "1_630_date",
+    "total": 3,
+    "task": "date 练习 （共 3 关） 第 1 关 任务： 显示系统时间",
+    "answers": [
+      "date"
+    ],
+    "source": "verified"
+  },
+  "date:2": {
+    "topic": "1_630_date",
+    "total": 3,
+    "task": "date 练习 （共 3 关） 第 2 关 任务： 显示下面格式的时间：05/22/17 21:01:55",
+    "answers": [
+      "date +\"%m/%d/%y %H:%M:%S\""
+    ],
+    "source": "verified"
+  },
+  "date:3": {
+    "topic": "1_630_date",
+    "total": 3,
+    "task": "date 练习 （共 3 关） 第 3 关 任务： 设定系统时间为10:30:00",
+    "answers": [
+      "date -s 10:30:00"
+    ],
+    "source": "verified"
+  },
+  "cal:1": {
+    "topic": "1_640_cal",
+    "total": 2,
+    "task": "cal 练习 （共 2 关） 第 1 关 任务： 显示当前月的日历",
+    "answers": [
+      "cal"
+    ],
+    "source": "verified"
+  },
+  "cal:2": {
+    "topic": "1_640_cal",
+    "total": 2,
+    "task": "cal 练习 （共 2 关） 第 2 关 任务： 显示一年的日历",
+    "answers": [
+      "cal -y"
+    ],
+    "source": "verified"
+  },
+  "clear:1": {
+    "topic": "1_650_clear",
+    "total": 1,
+    "task": "clear 练习 （共 1 关） 第 1 关 任务： 清除屏幕信息",
+    "answers": [
+      "clear"
+    ],
+    "source": "verified"
+  },
+  "passwd:1": {
+    "topic": "1_660_passwd",
+    "total": 2,
+    "task": "passwd 练习 （共 2 关） 第 1 关 任务： 修改自己的密码",
+    "answers": [
+      "passwd"
+    ],
+    "source": "verified"
+  },
+  "passwd:2": {
+    "topic": "1_660_passwd",
+    "total": 2,
+    "task": "passwd 练习 （共 2 关） 第 2 关 任务： 假设您是root用户，修改用户john的密码",
+    "answers": [
+      "passwd john"
+    ],
+    "source": "verified"
+  },
+  "time:1": {
+    "topic": "1_670_time",
+    "total": 1,
+    "task": "time 练习 （共 1 关） 第 1 关 任务： 计算命令sort seq执行所用时间",
+    "answers": [
+      "time sort seq"
+    ],
+    "source": "verified"
+  },
+  "echo:1": {
+    "topic": "1_680_echo",
+    "total": 3,
+    "task": "echo 练习 （共 3 关） 第 1 关 任务： 输出一个空行",
+    "answers": [
+      "echo"
+    ],
+    "source": "verified"
+  },
+  "echo:2": {
+    "topic": "1_680_echo",
+    "total": 3,
+    "task": "echo 练习 （共 3 关） 第 2 关 任务： 输出Hello world",
+    "answers": [
+      "echo \"Hello world\""
+    ],
+    "source": "verified"
+  },
+  "echo:3": {
+    "topic": "1_680_echo",
+    "total": 3,
+    "task": "echo 练习 （共 3 关） 第 3 关 任务： 输出变量$PATH的值，结尾不换行",
+    "answers": [
+      "echo -n $PATH"
+    ],
+    "source": "verified"
+  },
+  "pipeline:1": {
+    "topic": "1_690_pipeline",
+    "total": 2,
+    "task": "管道 练习 （共 2 关） 第 1 关 任务： 查找当前目录下名字中包含genome的文件或目录的详细信息",
+    "answers": [
+      "ls -l | grep genome"
+    ],
+    "source": "verified"
+  },
+  "pipeline:2": {
+    "topic": "1_690_pipeline",
+    "total": 2,
+    "task": "管道 练习 （共 2 关） 第 2 关 任务： 过滤掉压缩文件at_cds.fa.gz中的注释行（行首是>）并压缩成at_seq.gz",
+    "answers": [
+      "zcat at_cds.fa.gz |grep -v '>' |gzip >at_seq.gz"
+    ],
+    "source": "verified"
+  },
+  "redo:1": {
+    "topic": "2_110_redo",
+    "total": 2,
+    "task": "重复命令 练习 （共 2 关） 第 1 关 任务： 重复上一步操作",
+    "answers": [
+      "."
+    ],
+    "source": "verified"
+  },
+  "redo:2": {
+    "topic": "2_110_redo",
+    "total": 2,
+    "task": "重复命令 练习 （共 2 关） 第 2 关 任务： 假设光标在当前行的中间，在当前行的行首加#，然后在当前行后面的2行做同样的操作，连续写出这几个vi命令（包括输入的字符），以分号分隔",
+    "answers": [
+      "0;i;#Esc;j;0;.;j;0;.",
+      "I;#Esc;j;0;.;j;0;.",
+      "0;i;#esc;j;0;.;j;0;.",
+      "I;#esc;j;0;.;j;0;.",
+      "0;i;#ESC;j;0;.;j;0;.",
+      "I;#ESC;j;0;.;j;0;.",
+      "0;i;#Esc;j;.;j;.",
+      "I;#Esc;j;.;j;.",
+      "0;i;#esc;j;.;j;.",
+      "I;#esc;j;.;j;.",
+      "0;i;#ESC;j;.;j;.",
+      "I;#ESC;j;.;j;."
+    ],
+    "source": "user"
+  }
+}

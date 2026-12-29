@@ -55,6 +55,7 @@ def summarize_report(directory, report):
         'verified_count':sum(i['account_progress_verified'] for i in items), 'commands':items,
         'total_stages_passed':sum(s['passed'] for s in report.get('submissions',[])),
         'submission_count':len(report.get('submissions',[])),
+        'bank_submission_count':sum(s.get('answer_source','').startswith('bank:') for s in report.get('submissions',[])),
         'first_attempt_stages_passed':sum(s['passed'] and s['attempt']==1 for s in report.get('submissions',[]))
             if all('attempt' in s for s in report.get('submissions',[])) else None,
         'max_errors':report.get('max_errors',3), 'judge_error_count':len(failures),
@@ -272,9 +273,9 @@ def execute(args):
     if args.command in ('catalog', 'progress', 'lesson'):
         client, auth = authenticated(args.account)
         with client:
-            topics = catalog(client)
+            topics = catalog(client, ['redo'] if getattr(args, 'vi', False) else getattr(args, 'commands', None))
             if args.command == 'catalog':
-                return {'username': auth.username, 'chapter': 'Linux常用命令', 'commands': topics}
+                return {'username': auth.username, 'chapter': 'VI编辑器' if getattr(args, 'vi', False) else 'Linux常用命令', 'commands': topics}
             names = args.commands or list(topics)
             if not set(names).issubset(topics):
                 raise ValueError('Unknown command. Read catalog first.')
@@ -303,7 +304,7 @@ def execute(args):
                 raise ValueError('Duplicate command names.')
             client, auth = authenticated(args.account)
             with client:
-                topics = catalog(client)
+                topics = catalog(client, args.commands)
             if not set(args.commands).issubset(topics):
                 raise ValueError('Unknown command. Read catalog first.')
             selected = {n:topics[n] for n in args.commands}
@@ -346,6 +347,8 @@ def execute(args):
                     '--reviewed-failures-file', str(directory / 'reviewed_failures.json'),
                     '--job-requested-at',str(job_requested_at),
                     '--report', str(directory / 'report.json'), '--control-file', str(directory / 'control.json')]
+                if getattr(args, 'autofill', False):
+                    command.append('--autofill')
                 if task_started_at is not None:
                     command += ['--task-started-at',str(task_started_at)]
                 with (directory / 'worker.log').open('wb') as log:
@@ -498,10 +501,13 @@ def main(argv=None):
     for name in ('catalog', 'progress', 'lesson'):
         item = commands.add_parser(name)
         item.add_argument('--account')
+        if name == 'catalog':
+            item.add_argument('--vi', action='store_true', help='List supported VI exercises.')
         if name in ('progress', 'lesson'):
             item.add_argument('--commands', nargs='+', required=name == 'lesson')
     job = commands.add_parser('job').add_subparsers(dest='action', required=True)
     start = job.add_parser('start')
+    start.add_argument('--autofill', action='store_true', help='Submit exact bank matches automatically, handing unmatched stages to the agent.')
     start.add_argument('--commands', nargs='+', required=True)
     start.add_argument('--account')
     start.add_argument('--task-started-at',type=float,help='Optional Unix seconds captured before the first task setup check.')

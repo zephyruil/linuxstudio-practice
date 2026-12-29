@@ -2,7 +2,7 @@
 
 Windows 上可安装、可分发的 Codex Skill。Agent 读取 LinuxStudio 实际练习题并生成答案，Python HTTP 提交每一关，最后核验同一账号的进度点亮。无需浏览器前台、截图或模拟鼠标。
 
-范围：`www.linuxstudio.cn` 的 **Linux常用命令** 练习；不支持其他章节或考试。工具不接入模型，也不会独立生成答案，需由能运行本地 Python 的 Agent 按 Skill 工作流调用。
+内置 Linux常用命令 161 关及 VI 编辑器重复命令（redo）2 关。调用 `job start --autofill --commands ls redo` 可在登录后直接提交这两项。`catalog --vi` 查看支持的 VI 项目。工具不接入模型，也不会独立生成答案，需由能运行本地 Python 的 Agent 按 Skill 工作流调用。
 
 ## 安装
 
@@ -32,7 +32,7 @@ $skill = Join-Path $HOME '.agents\skills\linuxstudio-practice'
 
 > 使用 $linuxstudio-practice，复用当前登录，完成 mkdir 的全部关卡，确认账号进度点亮并记录耗时。不占用浏览器前台；没有可复用会话时先告知我。
 
-调用流程：`catalog → job start → job pending → 常规题直接作答 → job submit → 完成或跳过卡住的命令 → job report`。不再预读全部教程。不熟悉的命令或首次判题失败时，才用 `lesson` 查该命令的相关部分，随后 `job attach-lessons` 附加获取凭据；同一命令后续关卡复用已读内容。整个授权清单放在一个作业，数量由程序统计。
+调用流程：`catalog → job start --autofill → job pending → 仅处理未匹配及判错题 → job submit → 完成或跳过卡住的命令 → job report`。不再预读全部教程。不熟悉的命令或首次判题失败时，才用 `lesson` 查该命令的相关部分，随后 `job attach-lessons` 附加获取凭据；同一命令后续关卡复用已读内容。整个授权清单放在一个作业，数量由程序统计。
 
 默认由主 Agent 直接处理，只有用户要求才派子代理，HTTP 作业始终由一个 Agent 管理。每轮使用一份 pending 快照，批量生成一份答案 JSON，校验后只提交一次，并使用下文的合并等待入口，无需固定长时间 sleep。忙碌时返回空 pending，重复提交返回 `waiting_for_worker`，不会覆盖队列或误停作业。当前重试的反馈直接包含在 pending 的 `last_rejection` 中；必要时用 `job status <id> --compact`，避免打印全部历史。终态统一调用一次 `job report <id> --verify-progress`，不逐轮核验。聊天简报保留结果、卡关、错误和耗时，完整失败记录留在本机报告。
 
@@ -67,4 +67,4 @@ python tools/build.py
 
 `tools/build.py` 更新清单并以明确文件范围打包，禁止包含凭据、会话和个人记录。ZIP 默认在仓库外 `dist`，可显式指定目录。源码修改后须先重建清单再安装。清单用于完整性校验，不是作者签名。
 
-版本：1.4.0。新增提交后直接返回下一轮、明确的入队/等待超时状态、逐轮计时和独立的任务至最终核验计时。保留重复失败答案本地拦截、每命令三次拒绝预算、跳过继续、会话复用和关键停机保护。未扩展跨数据目录的互斥机制。
+版本：1.5.0。新增内置题库和自动填写。新增提交后直接返回下一轮、明确的入队/等待超时状态、逐轮计时和独立的任务至最终核验计时。保留重复失败答案本地拦截、每命令三次拒绝预算、跳过继续、会话复用和关键停机保护。未扩展跨数据目录的互斥机制。

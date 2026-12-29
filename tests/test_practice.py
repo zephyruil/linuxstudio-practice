@@ -67,12 +67,12 @@ class Site:
 
 
 class PracticeTests(unittest.TestCase):
-    def run_worker(self, site, transient_control_lock=False, commands=None, max_errors=3, halt_after_first=False, skip_initial=None, legacy_control=False):
+    def run_worker(self, site, transient_control_lock=False, commands=None, max_errors=3, halt_after_first=False, skip_initial=None, legacy_control=False, autofill_topics=None):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             catalog = root / 'catalog.json'
             commands = commands or ['mkdir']
-            catalog.write_text(json.dumps({n:'1_60_'+n for n in commands}), encoding='utf-8')
+            catalog.write_text(json.dumps(autofill_topics or {n:'1_60_'+n for n in commands}), encoding='utf-8')
             report, control = root / 'report.json', root / 'control.json'
             original_read = Path.read_text
             denied = False
@@ -99,6 +99,8 @@ class PracticeTests(unittest.TestCase):
             argv = ['worker', '--reuse-only', '--login', 'synthetic', '--commands', *commands,
                     '--max-errors',str(max_errors),
                     '--catalog-file', str(catalog), '--report', str(report), '--control-file', str(control)]
+            if autofill_topics:
+                argv.append('--autofill')
             with patch.object(sys, 'argv', argv), patch.object(worker, 'TimedSession', return_value=site), \
                  patch('linuxstudio_session.attach_session', return_value=LoginResult('synthetic', False, False)), \
                  patch.object(Path, 'read_text', read_after_unlock), \
@@ -107,6 +109,47 @@ class PracticeTests(unittest.TestCase):
             if transient_control_lock:
                 self.assertTrue(denied)
             return code, json.loads(report.read_text(encoding='utf-8'))
+
+    def test_autofill_redo_and_changed_prompt(self):
+        class RedoSite(Site):
+            def get(self, url, **kwargs):
+                if 'json_color' in url:
+                    return Response(data=['#B5C334' if len(self.posts)==2 else '#cae38d'])
+                if 'json_data' in url:
+                    return Response(data={'data':[{'name':'重复命令'}]})
+                return Response(html().replace('（共 2 关）第 1 关 任务：创建目录',
+                    '重复命令 练习 （共 2 关） 第 1 关 任务： 重复上一步操作'))
+
+            def post(self, url, data, **kwargs):
+                response = super().post(url, data, **kwargs)
+                prompt = ('重复命令 练习 （共 2 关） 第 2 关 任务： 假设光标在当前行的中间，在当前行的行首加#，'
+                          '然后在当前行后面的2行做同样的操作，连续写出这几个vi命令（包括输入的字符），以分号分隔')
+                response.text = response.text.replace('（共 2 关）第 2 关 任务：创建目录',prompt.replace('#',self.symbol))
+                return response
+
+        for symbol, source in [('#','bank:user'), ('@','agent')]:
+            site = RedoSite()
+            site.symbol = symbol
+            code, report = self.run_worker(site, commands=['redo'], autofill_topics={'redo':'2_110_redo'})
+            self.assertEqual(code, 0)
+            self.assertTrue(report['account_progress_verified'])
+            self.assertEqual([s['answer_source'] for s in report['submissions']], ['bank:verified',source])
+            self.assertEqual(site.posts[0]['ta_input'], '.')
+            if symbol == '#':
+                self.assertIn('#Esc;', site.posts[1]['ta_input'])
+
+    def test_autofill_rejection_and_unknown_outcome(self):
+        entry = {'topic':'1_60_mkdir','total':2,'task':'（共 2 关）第 1 关 任务：创建目录',
+                 'answers':['mkdir bank'],'source':'verified'}
+        for site in [Site(reject=True), Site(timeout=True)]:
+            with patch.object(worker, 'load_bank', return_value={'mkdir:1':entry}):
+                _, report = self.run_worker(site, autofill_topics={'mkdir':'1_60_mkdir'})
+            self.assertEqual([p['ta_input'] for p in site.posts].count('mkdir bank'),1)
+            if site.timeout:
+                self.assertTrue(report['submission_outcome_unknown'])
+                self.assertEqual(len(site.posts),1)
+            else:
+                self.assertEqual(report['submissions'][1]['answer_source'],'agent')
 
     def test_all_stages_real_fields_and_account_progress(self):
         site = Site()

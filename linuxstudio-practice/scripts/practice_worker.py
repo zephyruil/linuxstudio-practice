@@ -1,10 +1,4 @@
-"""Authenticated HTTP practice worker driven by explicit agent answers.
-
-Accounts are selected locally with optional encrypted password saving.
-Every server-rendered stage must receive an
-explicit answer via the local control file; no stages or completion flags are
-fabricated. Own login cookies are encrypted by the persistent owner window.
-"""
+"""Authenticated HTTP practice worker with optional exact-match autofill."""
 import argparse
 import json
 import re
@@ -16,7 +10,7 @@ from urllib.parse import urljoin, urldefrag, urlsplit
 
 import requests
 
-from linuxstudio_common import BASE, VERSION, soup_for, verify_identity, write_report, progress
+from linuxstudio_common import BASE, VERSION, VI_TOPICS, soup_for, verify_identity, write_report, progress
 from linuxstudio_login import login_interactive
 
 
@@ -64,10 +58,30 @@ def parse_stage(context, username):
             'total': context['total'], 'task': task}
 
 
+def load_bank():
+    path = Path(__file__).resolve().parent.parent / 'references' / 'practice-bank.json'
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def bank_matches(bank, topics, pending):
+    matches = {}
+    for item in pending:
+        name = item['command']
+        index = f"{name}:{item['stage']}"
+        record = bank.get(index)
+        if (not record or item['key'] != index + ':1' or item.get('needs_lesson')
+                or record['topic'] != topics[name] or record['total'] != item['total']
+                or record['task'] != item['task']):
+            continue
+        matches[item['key']] = record
+    return matches
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--login', help='Optional suggested username; the local picker can select another account.')
     parser.add_argument('--commands', nargs='+', required=True)
+    parser.add_argument('--autofill', action='store_true')
     parser.add_argument('--catalog-file', type=Path, required=True)
     parser.add_argument('--reuse-only', action='store_true', help='Require the active session; never open or show a login window.')
     parser.add_argument('--report', type=Path, required=True)
@@ -82,11 +96,13 @@ def main():
         parser.error('--max-errors must be positive')
     available = json.loads(args.catalog_file.read_text(encoding='utf-8'))
     topics = {name: available[name] for name in args.commands}
-    if any(not re.fullmatch(r'1_\d+_' + re.escape(name), topic) for name, topic in topics.items()):
+    bank = load_bank() if args.autofill else {}
+    if any(not (topic == VI_TOPICS[name] if name in VI_TOPICS else
+                re.fullmatch(r'1_\d+_' + re.escape(name), topic)) for name, topic in topics.items()):
         raise RuntimeError('Invalid topic mapping.')
     report = {'status': 'starting', 'username': args.login, 'worker_version': VERSION,
               'task_started_at':args.task_started_at, 'job_requested_at':args.job_requested_at,
-              'rounds':[],
+              'rounds':[], 'autofill': args.autofill,
               'run_id': str(uuid.uuid4()), 'commands': list(topics),
               'transport': 'Python requests.Session; HTTP only',
               'browser_foreground_used': False, 'password_saved': False,
@@ -188,11 +204,18 @@ def main():
                     'time_to_queue_seconds':None, 'worker_pickup_seconds':None}
                 report['rounds'].append(current_round)
                 report['round_id'] = current_round['round_id']
-                report.update(status='awaiting_answers', pending=pending,
-                              elapsed_after_login_seconds=round(time.perf_counter() - started, 3))
-                write_report(args.report, report)
+                matches = bank_matches(bank, topics, pending) if bank else {}
+                if matches:
+                    answers = {key:record['answers'][0] for key,record in matches.items()}
+                    control = {'submission_id':str(uuid.uuid4()), 'queued_at':time.time(),
+                               'queued_monotonic':time.monotonic()}
+                    report['pending'] = []
+                else:
+                    report.update(status='awaiting_answers', pending=pending,
+                                  elapsed_after_login_seconds=round(time.perf_counter() - started, 3))
+                    write_report(args.report, report)
                 plan_changed=False
-                while True:
+                while not matches:
                     check_halt()
                     if apply_skips():
                         plan_changed=True
@@ -260,6 +283,7 @@ def main():
                     report['submissions'].append({'command': context['name'], 'stage': context['stage'],
                         'total':context['total'],
                         'attempt': context['attempt'], 'task': context['task'], 'answer': answer,
+                        'answer_source': 'bank:' + matches[key]['source'] if matches else 'agent',
                         'passed': passed, 'feedback': feedback, 'http_seconds': round(elapsed, 3)})
                     report.pop('in_flight', None)
                     context['page'] = page

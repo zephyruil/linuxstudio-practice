@@ -6,7 +6,7 @@ from pathlib import Path
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = '1.4.0'
+VERSION = '1.5.0'
 SCRIPTS = ['launcher.py', 'linuxstudio.py', 'runtime_paths.py', 'linuxstudio_common.py',
            'linuxstudio_login.py', 'linuxstudio_session.py', 'practice_worker.py']
 FILES = ['README.md', 'install.py', 'install.cmd', '.gitignore', '.gitattributes',
@@ -15,6 +15,7 @@ FILES = ['README.md', 'install.py', 'install.cmd', '.gitignore', '.gitattributes
          'tests/test_practice.py', 'tests/test_distribution.py',
          'linuxstudio-practice/SKILL.md', 'linuxstudio-practice/agents/openai.yaml',
          'linuxstudio-practice/requirements.txt', 'linuxstudio-practice/run.cmd',
+         'linuxstudio-practice/references/practice-bank.json',
          'linuxstudio-practice/references/cli.md'] + ['linuxstudio-practice/scripts/' + s for s in SCRIPTS]
 
 
